@@ -1,0 +1,5 @@
+Alpha                      Buyer1         
+Alpha                      NewBuyer       
+Beta                       NewBuyer       
+Gamma                      Buyer1         
+END                                       

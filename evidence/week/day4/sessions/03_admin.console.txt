@@ -1,0 +1,9 @@
+Enter command:
+Enter username:
+Login successful. Welcome Admin1 (AA).
+Enter command:
+Enter username:
+User User1 deleted.
+Enter command:
+Logout successful.
+Enter command:

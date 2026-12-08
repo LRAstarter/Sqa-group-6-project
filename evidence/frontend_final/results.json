@@ -1,0 +1,1031 @@
+[
+  {
+    "test": "addcredit_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_12",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_13",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_14",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_15",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "addcredit_16",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_12",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_13",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_14",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_15",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "buy_16",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_12",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_13",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_14",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_15",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_16",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_17",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_18",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_19",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_20",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "create_21",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "delete_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "general_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "list_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "listaccounts_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "listaccounts_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "listaccounts_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "listaccounts_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "listaccounts_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "listaccounts_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "login_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "logout_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 1,
+    "passed": true
+  },
+  {
+    "test": "refund_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "refund_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_12",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_13",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "search_14",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_01",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_02",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_03",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_04",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_05",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_06",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_07",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_08",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_09",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_10",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_11",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_12",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_13",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_14",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_15",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_16",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_17",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_18",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_19",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "test": "sell_20",
+    "daily": true,
+    "terminal": true,
+    "exit": 0,
+    "passed": true
+  }
+]

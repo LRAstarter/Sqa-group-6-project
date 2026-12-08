@@ -1,0 +1,584 @@
+--- original/FileManager.cpp
++++ final/FileManager.cpp
+@@ -5,6 +5,7 @@
+ #include "FileManager.h"
+ 
+ #include <fstream>
++#include <stdexcept>
+ 
+ #include "Formatter.h"
+ 
+@@ -34,7 +35,7 @@
+       collectionFile(collectionFile), transactionFile(transactionFile) {}
+ 
+ // Reads every account from the current user accounts file, up to END.
+-// Lines with an unreadable credit amount are skipped.
++// Reject an unreadable credit amount so a batch cannot silently lose accounts.
+ std::vector<User> FileManager::readUsers() const {
+     std::vector<User> users;
+     for (const std::string& line : readLinesUntilEnd(usersFile, Config::USERNAME_WIDTH)) {
+@@ -43,13 +44,13 @@
+         Cents credit = 0;
+         if (Formatter::parseMoney(Formatter::extractField(line, USER_CREDIT_START, Config::CREDIT_WIDTH), credit)) {
+             users.push_back(User(name, type, credit));
+-        }
++        } else { throw std::runtime_error("Invalid account credit in " + usersFile); }
+     }
+     return users;
+ }
+ 
+ // Reads every game for sale from the available games file, up to END.
+-// Lines with an unreadable price are skipped.
++// Reject an unreadable price so a batch cannot silently lose listings.
+ std::vector<Game> FileManager::readGames() const {
+     std::vector<Game> games;
+     for (const std::string& line : readLinesUntilEnd(gamesFile, Config::GAME_NAME_WIDTH)) {
+@@ -58,7 +59,7 @@
+         Cents price = 0;
+         if (Formatter::parseMoney(Formatter::extractField(line, GAME_PRICE_START, Config::PRICE_WIDTH), price)) {
+             games.push_back(Game(name, seller, price));
+-        }
++        } else { throw std::runtime_error("Invalid game price in " + gamesFile); }
+     }
+     return games;
+ }
+@@ -78,26 +79,37 @@
+ // Appending means a second session in the same run adds to the file instead of replacing it.
+ void FileManager::appendTransactions(const std::vector<std::string>& lines) const {
+     std::ofstream file(transactionFile, std::ios::app);
++    if (!file) throw std::runtime_error("Cannot open daily transaction output");
+     for (const std::string& line : lines) {
+         file << line << "\n";
+     }
++    file.flush();
++    if (!file) throw std::runtime_error("Cannot write daily transaction output");
+ }
+ 
+-// Returns the lines of a file before its END line, or nothing if the file can't be opened.
+-// Blank lines are skipped.
++// Read fixed-width records through END; malformed or inaccessible files are fatal.
+ std::vector<std::string> FileManager::readLinesUntilEnd(const std::string& fileName,
+                                                         std::size_t firstFieldWidth) const {
+     std::vector<std::string> lines;
+     std::ifstream file(fileName);
++    if (!file) throw std::runtime_error("Cannot open state file: " + fileName);
+     std::string line;
++    bool ended = false;
++    // State layouts are shared with Backend.py: users 28, games 49, ownership 42.
++    const std::size_t width = fileName == usersFile ? 28 : (fileName == gamesFile ? 49 : 42);
+     while (std::getline(file, line)) {
++        if (!line.empty() && line.back() == '\r') line.pop_back();
++        if (ended) throw std::runtime_error("Data after END in " + fileName);
++        if (line.size() != width) throw std::runtime_error("Invalid record width in " + fileName);
+         // Compare the whole first field, so a real name that starts with "END " isn't mistaken for the end
+         if (Formatter::extractField(line, 0, firstFieldWidth) == Config::END_MARKER) {
+-            break;
++            ended = true;
++            continue;
+         }
+         if (!Formatter::trimRight(line).empty()) {
+             lines.push_back(line);
+         }
+     }
++    if (!ended) throw std::runtime_error("Missing END in " + fileName);
+     return lines;
+ }
+--- original/main.cpp
++++ final/main.cpp
+@@ -34,6 +34,8 @@
+ 
+     FileManager fileManager(argv[1], argv[2], argv[3], argv[4]);
+     FrontEnd frontEnd(std::cin, std::cout, fileManager); // reads keyboard, prints to screen
+-    frontEnd.run(); // loop until input runs out
++    // Return failure to daily.sh on unreadable state or unwritable output.
++    try { frontEnd.run(); }
++    catch (const std::exception& error) { std::cerr << error.what() << "\n"; return 1; }
+     return 0;
+ }
+--- original/FrontEnd.cpp
++++ final/FrontEnd.cpp
+@@ -3,6 +3,7 @@
+ // Method definitions for FrontEnd. See FrontEnd.h for what the class is for.
+ 
+ #include "FrontEnd.h"
++#include <stdexcept>
+ 
+ #include "AddCreditTransaction.h"
+ #include "BuyTransaction.h"
+@@ -43,6 +44,8 @@
+         }
+         processCommand(commandName);
+     }
++    // A batch session must logout so pending transactions are not silently lost.
++    if (session.isLoggedIn()) throw std::runtime_error("Session ended without logout");
+ }
+ 
+ // Makes the given transaction available under its command word.
+--- original/TransactionProcessor.py
++++ final/TransactionProcessor.py
+@@ -7,14 +7,14 @@
+     self.availableGames (AvailableGames)
+     self.gamesCollection (GameCollection)
+ 
+-Transaction codes (every line starts with a 2-digit code followed by "_"):
+-    00  end of file, stop processing
+-    01  create user        XX_UUUUUUUUUUUUUUU_TT_CCCCCCCCC
+-    02  delete user        XX_UUUUUUUUUUUUUUU_TT_CCCCCCCCC
+-    03  list a game        XX_IIIIIIIIIIIIIIIIIII_SSSSSSSSSSSSSSS_PPPPPP
+-    04  buy a game         XX_IIIIIIIIIIIIIIIIIII_SSSSSSSSSSSSSSS_UUUUUUUUUUUUUUU_PPPPPP
+-    05  refund             XX_UUUUUUUUUUUUUUU_SSSSSSSSSSSSSSS_CCCCCCCCC
+-    06  set user credit    XX_UUUUUUUUUUUUUUU_TT_CCCCCCCCC
++Transaction codes (every line starts with a 2-digit code followed by a space):
++    00  end of session, continue to next session
++    01  create user        XX UUUUUUUUUUUUUUU TT CCCCCCCCC
++    02  delete user        XX UUUUUUUUUUUUUUU TT CCCCCCCCC
++    03  list a game        XX game(26) seller(15) price(6)
++    04  buy a game         XX game(26) seller(15) buyer(15) price(6)
++    05  refund             XX buyer(15) seller(15) credit(9)
++    06  add user credit    XX UUUUUUUUUUUUUUU TT CCCCCCCCC
+ 
+ Every fatal error message starts with "ERROR: ".
+ """
+@@ -23,12 +23,12 @@
+ # ---- Field widths: change these if your files use different sizes ----------
+ USER_W = 15     # usernames (buyer / seller / user)
+ TYPE_W = 2      # account type
+-CREDIT_W = 9    # credits, last two digits are cents
+-GAME_W = 19     # game name in transaction lines
+-PRICE_W = 6     # price, last two digits are cents
+-
+-# Characters treated as padding around text fields (spaces or underscores).
+-PAD = " _"
++CREDIT_W = 9    # decimal money field, including a dot
++GAME_W = 26     # game name in transaction lines
++PRICE_W = 6     # decimal price field, including a dot
++
++# Only spaces are padding; underscores inside names are preserved.
++PAD = " "
+ 
+ 
+ class FatalError(Exception):
+@@ -44,21 +44,21 @@
+ 
+ 
+ def _cents(raw: str, label: str, line_no: int) -> int:
+-    """Convert a zero-padded digit field to an int number of cents."""
+-    if not (raw.isascii() and raw.isdigit()):
+-        raise FatalError(f"Line {line_no}: {label} '{raw}' must be all digits")
+-    return int(raw)
++    """Convert zero-padded decimal text to integer cents without floating point."""
++    if len(raw)<4 or raw[-3]!='.' or not (raw[:-3].isascii() and raw[:-3].isdigit() and raw[-2:].isascii() and raw[-2:].isdigit()):
++        raise FatalError(f"Line {line_no}: {label} must have two decimal places")
++    return int(raw[:-3])*100+int(raw[-2:])
+ 
+ 
+ def _split(line: str, widths: list, line_no: int) -> list:
+-    """Cut a line into fixed-width fields after the 'XX_' code prefix."""
++    """Cut a line into fixed-width fields after the 'XX ' code prefix."""
+     expected = 3 + sum(widths) + (len(widths) - 1)
+     if len(line) != expected:
+         raise FatalError(
+             f"Line {line_no}: expected {expected} characters, got {len(line)}"
+         )
+-    if line[2] != "_":
+-        raise FatalError(f"Line {line_no}: missing '_' after the code")
++    if line[2] != " ":
++        raise FatalError(f"Line {line_no}: missing space after the code")
+ 
+     fields = []
+     pos = 3
+@@ -66,8 +66,8 @@
+         fields.append(line[pos:pos + width])
+         pos += width
+         if i < len(widths) - 1:
+-            if line[pos] != "_":
+-                raise FatalError(f"Line {line_no}: missing '_' at position {pos + 1}")
++            if line[pos] != " ":
++                raise FatalError(f"Line {line_no}: missing space at position {pos + 1}")
+             pos += 1
+     return fields
+ 
+@@ -95,20 +95,29 @@
+             "05": self._tx_refund,
+             "06": self._tx_set_credit,
+         }
+-        with open(path, "r", encoding="utf-8") as f:
++        self._session_additions = {}
++        pending = False
++        with open(path, "r", encoding="ascii") as f:
+             for line_no, raw in enumerate(f, start=1):
+                 line = raw.rstrip("\r\n")
+                 if not line.strip():
+                     continue
+ 
+                 code = line[:2]
+-                if code == "00":            # end of transactions
+-                    return
++                # Merged files contain one 00 per session, not one per whole day.
++                if code == "00":            # end of session
++                    self._tx_user_fields(line, line_no)
++                    pending = False
++                    self._session_additions = {}
++                    continue
+ 
+                 handler = handlers.get(code)
+                 if handler is None:
+                     raise FatalError(f"Line {line_no}: unknown transaction code {code!r}")
+                 handler(line, line_no)
++                pending = True
++        if pending:
++            raise FatalError("Missing end of session record")
+ 
+     # ---- helpers -----------------------------------------------------------
+     def _tx_require_user(self, username: str, line_no: int):
+@@ -118,7 +127,7 @@
+         return user
+ 
+     def _tx_user_fields(self, line: str, line_no: int):
+-        """Parse the XX_UUU_TT_CCC layout used by codes 01, 02 and 06."""
++        """Parse the account layout used by codes 01, 02, 06, and logout."""
+         name, acct_type, credit = _split(line, [USER_W, TYPE_W, CREDIT_W], line_no)
+         return _text(name), acct_type.strip(), _cents(credit, "credit", line_no)
+ 
+@@ -132,6 +141,7 @@
+         if not self.userAccounts.add_user(user):
+             raise FatalError(f"Line {line_no}: user '{name}' already exists")
+ 
++
+     # ---- 02: delete user ---------------------------------------------------
+     def _tx_delete_user(self, line: str, line_no: int) -> None:
+         name, _, _ = self._tx_user_fields(line, line_no)
+@@ -141,11 +151,17 @@
+         self.availableGames.remove_seller(name)
+         self.gamesCollection.remove_owner(name)
+ 
+-    # ---- 06: set credit ----------------------------------------------------
++    # ---- 06: add credit ----------------------------------------------------
+     def _tx_set_credit(self, line: str, line_no: int) -> None:
+         name, _, credit = self._tx_user_fields(line, line_no)
+-        if not self.userAccounts.update_credit(name, credit):
+-            raise FatalError(f"Line {line_no}: cannot set credit, user '{name}' does not exist")
++        user = self._tx_require_user(name, line_no)
++        # FrontEnd A records the amount added, not a replacement balance.
++        # Apply each addition to the merged balance and enforce its session cap.
++        total = self._session_additions.get(name, 0) + credit
++        if credit <= 0 or total > 100000 or user.get_credit_cents()+credit > 99999999:
++            raise FatalError(f"Line {line_no}: invalid credit addition")
++        user.set_credit_cents(user.get_credit_cents()+credit)
++        self._session_additions[name] = total
+ 
+     # ---- 03: list a game for sale -----------------------------------------
+     def _tx_list_game(self, line: str, line_no: int) -> None:
+@@ -153,6 +169,9 @@
+         game, seller = _text(game), _text(seller)
+         price = _cents(price, "price", line_no)
+ 
++        seller_user = self._tx_require_user(seller, line_no)
++        if not game or not seller_user.can_sell():
++            raise FatalError(f"Line {line_no}: invalid seller or game")
+         if not self.availableGames.add_game(Game(game, seller, price)):
+             raise FatalError(f"Line {line_no}: game '{game}' is already listed")
+ 
+@@ -165,6 +184,11 @@
+         buyer_user = self._tx_require_user(buyer, line_no)
+         seller_user = self._tx_require_user(seller, line_no)
+ 
++        listing = self.availableGames.find_game(game, seller)
++        if buyer == seller or listing is None or listing.get_price_cents()!=price or not buyer_user.can_buy():
++            raise FatalError(f"Line {line_no}: invalid purchase")
++        if seller_user.get_credit_cents()+price > 99999999:
++            raise FatalError(f"Line {line_no}: seller credit limit")
+         # Validate everything first so a fatal error leaves the data untouched.
+         if buyer_user.get_credit_cents() - price < 0:
+             raise FatalError(f"Line {line_no}: '{buyer}' has insufficient credit")
+@@ -184,28 +208,13 @@
+         buyer_user = self._tx_require_user(buyer, line_no)
+         seller_user = self._tx_require_user(seller, line_no)
+ 
++        if buyer == seller or amount <= 0 or buyer_user.get_credit_cents()+amount > 99999999:
++            raise FatalError(f"Line {line_no}: invalid refund amount")
+         if seller_user.get_credit_cents() - amount < 0:
+             raise FatalError(f"Line {line_no}: '{seller}' cannot cover the refund")
+ 
+         seller_user.set_credit_cents(seller_user.get_credit_cents() - amount)
+         buyer_user.set_credit_cents(buyer_user.get_credit_cents() + amount)
+ 
+-        self._tx_remove_refunded_game(buyer, seller, line_no)
+-
+-    def _tx_remove_refunded_game(self, buyer: str, seller: str, line_no: int) -> None:
+-        """Remove the refunded game from the buyer's collection.
+-
+-        The 05 line has no game name, so the game is inferred: it must be a
+-        game the buyer owns that this seller currently lists. If that is not
+-        exactly one game, nothing is removed and a warning is printed.
+-        """
+-        candidates = [
+-            game for game in self.gamesCollection.get_games(buyer)
+-            if self.availableGames.find_game(game, seller) is not None
+-        ]
+-        if len(candidates) == 1:
+-            self.gamesCollection.remove_game(buyer, candidates[0])
+-        else:
+-            print(f"WARNING: Line {line_no}: could not tell which game '{buyer}' "
+-                  f"bought from '{seller}' ({len(candidates)} candidates); "
+-                  f"no game removed")+        # Refund records contain no game identifier. Preserve ownership,
++        # matching the frontend's monetary refund semantics.
+--- original/Backend.py
++++ final/Backend.py
+@@ -1,149 +1,113 @@
++"""File-based backend. Money is integer cents internally and decimal text on disk."""
++import argparse
++from pathlib import Path
++import sys
+ from phase4_support import GameCollection, UserAccounts, AvailableGames, User, Game
+-from TransactionProcessor import TransactionMixin, FatalError
++from TransactionProcessor import TransactionMixin, FatalError, _cents
++
++
++def fields(line, widths):
++    """Validate the full line before slicing fields; spaces are significant."""
++    line = line.rstrip('\r\n')
++    if len(line) != sum(widths) + len(widths)-1:
++        raise ValueError('Incorrect fixed record length')
++    result, pos = [], 0
++    for i, width in enumerate(widths):
++        result.append(line[pos:pos+width]); pos += width
++        if i < len(widths)-1:
++            if line[pos] != ' ': raise ValueError('Expected a space separator')
++            pos += 1
++    return result
++
++
++def text(value, width):
++    """Validate a name and pad it without truncating meaningful characters."""
++    if not value or value != value.strip() or len(value)>width or not value.isascii() or any(ord(c)<32 for c in value):
++        raise ValueError('Invalid text field: '+repr(value))
++    return value.ljust(width)
++
++
++def money(cents, width):
++    """Serialize exact integer cents as a fixed-width decimal amount."""
++    if type(cents) is not int or cents<0: raise ValueError('Invalid money')
++    value=f'{cents//100}.{cents%100:02d}'
++    if len(value)>width: raise ValueError('Money exceeds field width')
++    return value.zfill(width)
++
+ 
+ class Backend(TransactionMixin):
++    def __init__(self):
++        """Create fresh containers so separate backend runs share no state."""
++        self.availableGames=AvailableGames(); self.userAccounts=UserAccounts(); self.gamesCollection=GameCollection()
++
++    def applyMDTF(self, users='users.txt', games='games.txt', collection='collection.txt', transactions='transactions.txt'):
++        # Only text files cross the process boundary. No frontend memory is reused.
++        self.readUA(users); self.readAG(games); self.readGC(collection)
++        self.processMDTF(transactions)
++
++    def parse_lineAG(self,line):
++        name,seller,price=fields(line,[26,15,6])
++        name=name.rstrip(' ');seller=seller.rstrip(' ')
++        text(name,26);text(seller,15)
++        return Game(name,seller,_cents(price,'price',0))
++
++    def parse_lineUA(self,line,line_no):
++        name,kind,credit=fields(line,[15,2,9]);name=name.rstrip(' ');text(name,15)
++        return User(name,kind,_cents(credit,'credit',line_no))
++
++    def parse_line_gc(self,line,line_no):
++        game,owner=fields(line,[26,15]);game=game.rstrip(' ');owner=owner.rstrip(' ')
++        text(game,26)
++        if game!='END':text(owner,15)
++        return game,owner
++
++    def _records(self,path,widths):
++        """Yield validated data records and require exactly one final END marker."""
++        ended=False
++        with open(path,encoding='ascii') as stream:
++            for number,raw in enumerate(stream,1):
++                if ended: raise ValueError(f'{path}:{number}: data after END')
++                pieces=fields(raw,widths)
++                if pieces[0].rstrip(' ')=='END':
++                    if any(piece.strip() for piece in pieces[1:]):raise ValueError('END fields must be blank')
++                    ended=True
++                else:yield number,raw
++        if not ended:raise ValueError(f'{path}: missing END record')
++
++    def readAG(self,path):
++        games=[self.parse_lineAG(raw) for _,raw in self._records(path,[26,15,6])]
++        if len({g.get_name() for g in games})!=len(games):raise ValueError('Duplicate game')
++        self.availableGames.set_games(games)
++
++    def readUA(self,path):
++        self.userAccounts.set_users([self.parse_lineUA(raw,n) for n,raw in self._records(path,[15,2,9])])
++
++    def readGC(self,path):
++        # The collection model expects (game, owner), not (owner, game).
++        records=[self.parse_line_gc(raw,n) for n,raw in self._records(path,[26,15])]
++        if len(set(records))!=len(records):raise ValueError('Duplicate ownership')
++        self.gamesCollection.set_collection(records)
++
++    def write_outputs(self,directory):
++        # Serialize every file before creating the output directory. Refuse overwrite.
++        users=[text(u.get_username(),15)+' '+u.get_type()+' '+money(u.get_credit_cents(),9) for u in self.userAccounts.get_users()]
++        games=[text(g.get_name(),26)+' '+text(g.get_seller_username(),15)+' '+money(g.get_price_cents(),6) for g in sorted(self.availableGames.get_games(),key=lambda g:g.get_name())]
++        collection=[text(g,26)+' '+text(u,15) for g,u in self.gamesCollection.get_records()]
++        data={'users.txt':users+['END'.ljust(28)],'games.txt':games+['END'.ljust(49)],'collection.txt':collection+['END'.ljust(42)]}
++        directory=Path(directory);directory.mkdir(parents=True,exist_ok=False)
++        for name,lines in data.items():(directory/name).write_text('\n'.join(lines)+'\n',encoding='ascii')
+ 
+ 
+-    def __init__(self):
+-        self.availableGames = AvailableGames()
+-        self.userAccounts = UserAccounts()
+-        self.gamesCollection = GameCollection()
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    for name in ('users','games','collection','transactions','output'):parser.add_argument('--'+name,required=True)
++    args=parser.parse_args()
++    # Inputs are read-only. On a transaction failure no new state is published.
++    try:
++        backend=Backend();backend.applyMDTF(args.users,args.games,args.collection,args.transactions)
++        backend.write_outputs(args.output)
++    except (OSError,ValueError,FatalError) as error:
++        print(str(error),file=sys.stderr);return 1
++    print('Backend completed; all three state files written.');return 0
+ 
+-    def applyMDTF(self):
+-        self.readAG("games.txt")
+-        self.readUA("users.txt")
+-        self.readGC("accounts.txt")
+-        self.readMDTF("transactions.txt")
+-        
+-
+-
+-
+-    def parse_lineAG(self,line):
+-        """Parse one fixed-width record: 26-char game, 15-char seller, 6-digit price."""
+-        line = line.rstrip("\r\n")
+-        if len(line) != 49 or line[26] != " " or line[42] != " ":
+-            raise ValueError(f"ERROR: Bad format: {line!r}")
+-
+-        game = line[0:26].rstrip("_")       # strip the right-padding zeros
+-        seller = line[27:42].rstrip("_")
+-        price = int(line[43:49])       # last 2 digits are cents
+-
+-        return Game(game, seller, price)
+-
+-
+-    def readAG(self,filename):
+-        records = []
+-        with open(filename, "r") as f:
+-            for line_num, line in enumerate(f, start=1):
+-                if not line.strip():        # skip blank lines
+-                    continue
+-                if line.strip() == "END":
+-                    break
+-                try:
+-                    records.append(self.parse_lineAG(line))
+-                except ValueError as e:
+-                    print(f"ERROR: Line {line_num}: {e}")
+-        self.availableGames.set_games(records)
+-
+-    # Layout: UUUUUUUUUUUUUUU_TT_CCCCCCCCC
+-    #         0-14 name | 15 "_" | 16-17 type | 18 "_" | 19-27 credit
+-
+-
+-    def parse_lineUA(self,line: str, line_no: int) -> dict:
+-        line = line.rstrip("\r\n")
+-
+-        if len(line) != 28:
+-            raise ValueError(
+-                f"Line {line_no}: expected {28} characters, got {len(line)}"
+-            )
+-        if line[15] != "_" or line[18] != "_":
+-            raise ValueError(f"ERROR: Line {line_no}: missing '_' separators at positions 16 and 19")
+-
+-        name = line[0:15].rstrip()          # removes space padding (left or right)
+-        account_type = line[16:18]
+-        credit_raw = line[19:28].rstrip()
+-
+-        if not account_type.rstrip():
+-            raise ValueError(f"ERROR: Line {line_no}: account type is empty")
+-        if not credit_raw.isdigit():
+-            raise ValueError(f"ERROR: Line {line_no}: credit '{credit_raw}' is not numeric")
+-
+-        # Last two digits are the cents
+-        credit = int(credit_raw)
+-        user = User(name,account_type,credit)
+-
+-        return user
+-
+-
+-    def readUA(self,path: str):
+-        accounts = []
+-        with open(path, "r", encoding="utf-8") as f:
+-            for line_no, line in enumerate(f, start=1):
+-                if not line.strip():       # skip blank lines
+-                    continue
+-                if line.strip() == "END":
+-                    break
+-                accounts.append(self.parse_lineUA(line, line_no))
+-        self.userAccounts.set_users(accounts)
+-
+-    def parse_line_gc(self,line: str, line_no: int) -> tuple[str, str]:
+-        line = line.rstrip("\r\n")
+-
+-
+-        if len(line) != 42:
+-            raise ValueError(
+-                f"ERROR: Line {line_no}: expected {42} characters, got {len(line)}"
+-            )
+-        if line[26] != "_":
+-            raise ValueError(f"ERROR: Line {line_no}: missing '_' separator at position {26 + 1}")
+-
+-        game_name = line[:26].rstrip()       # left justified, so padding is on the right
+-        owner = line[27:].rstrip()
+-
+-
+-        if not game_name:
+-            raise ValueError(f"ERROR: Line {line_no}: game name is empty")
+-
+-        return game_name, owner
+-
+-
+-    def readGC(self,path: str):
+-        records = []
+-        found_end = False
+-
+-        with open(path, "r", encoding="utf-8") as f:
+-            for line_no, line in enumerate(f, start=1):
+-                if found_end:
+-                    raise ValueError(f"ERROR: Line {line_no}: data found after the END record")
+-
+-                game_name, owner = self.parse_line_gc(line, line_no)
+-
+-                if game_name == "END":
+-                    if owner:
+-                        raise ValueError(f"ERROR: Line {line_no}: END record must have an empty owner")
+-                    found_end = True
+-                    continue
+-
+-                if not owner:
+-                    raise ValueError(f"ERROR: Line {line_no}: owner is empty")
+-
+-                records.append((owner,game_name))
+-
+-        if not found_end:
+-            raise ValueError("ERROR: File is missing the END record")
+-
+-        self.gamesCollection.set_collection(records)
+-    
+-
+-
+-if __name__ == "__main__":
+-    dataD = Backend()
+-    dataD.readAG("games.txt")
+-    dataD.readUA("users.txt")
+-    dataD.readGC("accounts.txt")
+-
+-    #ok = dataD.readMDTF("transactions.txt")   # prints "ERROR: ..." and returns False on a fatal error
+-
+-    print(dataD.availableGames.get_games())
+-    print(dataD.userAccounts.get_users())
+-    print(dataD.gamesCollection.get_records())
++if __name__=='__main__':sys.exit(main())

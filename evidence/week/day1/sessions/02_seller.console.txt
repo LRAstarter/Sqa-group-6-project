@@ -1,0 +1,10 @@
+Enter command:
+Enter username:
+Login successful. Welcome Seller1 (SS).
+Enter command:
+Enter game name:
+Enter price:
+Game Beta listed for sale at 20.00.
+Enter command:
+Logout successful.
+Enter command:

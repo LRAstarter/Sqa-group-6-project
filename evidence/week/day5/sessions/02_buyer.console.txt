@@ -1,0 +1,9 @@
+Enter command:
+Enter username:
+Login successful. Welcome Buyer1 (BS).
+Enter command:
+Enter amount:
+Added 5.00 credit to Buyer1.
+Enter command:
+Logout successful.
+Enter command:

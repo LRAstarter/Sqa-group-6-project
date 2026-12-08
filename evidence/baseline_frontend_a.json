@@ -1,0 +1,20 @@
+[
+  {
+    "id": "A01_missing_state",
+    "exit": 0,
+    "output": "Enter command:\nEnter username:\nError: user does not exist.\nEnter command:\n",
+    "daily_exists": false
+  },
+  {
+    "id": "A02_unwritable_daily",
+    "exit": 0,
+    "output": "Enter command:\nEnter username:\nLogin successful. Welcome Buyer1 (BS).\nEnter command:\nLogout successful.\nEnter command:\n",
+    "daily_exists": false
+  },
+  {
+    "id": "A03_incomplete_session",
+    "exit": 0,
+    "output": "Enter command:\nEnter username:\nLogin successful. Welcome Buyer1 (BS).\nEnter command:\nEnter amount:\nAdded 10.00 credit to Buyer1.\nEnter command:\n",
+    "daily_exists": false
+  }
+]

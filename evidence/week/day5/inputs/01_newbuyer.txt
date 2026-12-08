@@ -1,0 +1,6 @@
+login
+NewBuyer
+buy
+Alpha
+Seller1
+logout

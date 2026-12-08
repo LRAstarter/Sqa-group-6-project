@@ -1,0 +1,6 @@
+login
+Seller1
+sell
+Gamma
+0
+logout

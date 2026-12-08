@@ -1,0 +1,12 @@
+login
+Admin1
+listaccounts
+search
+Seller
+create
+NewBuyer
+BS
+addcredit
+50
+NewBuyer
+logout

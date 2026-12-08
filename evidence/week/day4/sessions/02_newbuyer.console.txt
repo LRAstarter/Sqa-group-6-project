@@ -1,0 +1,18 @@
+Enter command:
+Enter username:
+Login successful. Welcome NewBuyer (BS).
+Enter command:
+Error: permission denied.
+Enter command:
+Enter search query:
+Games matching "Admin1":
+No games found.
+Users matching "Admin1":
+No users found.
+Enter command:
+Enter game name:
+Enter seller username:
+Error: game already owned.
+Enter command:
+Logout successful.
+Enter command:

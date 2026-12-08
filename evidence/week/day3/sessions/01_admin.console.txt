@@ -1,0 +1,11 @@
+Enter command:
+Enter username:
+Login successful. Welcome Admin1 (AA).
+Enter command:
+Enter buyer username:
+Enter seller username:
+Enter amount:
+Refund of 5.00 from Seller1 to NewBuyer complete.
+Enter command:
+Logout successful.
+Enter command:

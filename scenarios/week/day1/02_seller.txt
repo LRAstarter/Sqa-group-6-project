@@ -1,0 +1,6 @@
+login
+Seller1
+sell
+Beta
+20
+logout

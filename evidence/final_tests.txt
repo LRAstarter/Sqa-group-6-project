@@ -1,0 +1,281 @@
+Built /workspace/scratch/46357897080e/phase6_work/Phase6_Submission/build/frontend
+PASS addcredit_01
+PASS addcredit_02
+PASS addcredit_03
+PASS addcredit_04
+PASS addcredit_05
+PASS addcredit_06
+PASS addcredit_07
+PASS addcredit_08
+PASS addcredit_09
+PASS addcredit_10
+PASS addcredit_11
+PASS addcredit_12
+PASS addcredit_13
+PASS addcredit_14
+PASS addcredit_15
+PASS addcredit_16
+PASS buy_01
+PASS buy_02
+PASS buy_03
+PASS buy_04
+PASS buy_05
+PASS buy_06
+PASS buy_07
+PASS buy_08
+PASS buy_09
+PASS buy_10
+PASS buy_11
+PASS buy_12
+PASS buy_13
+PASS buy_14
+PASS buy_15
+PASS buy_16
+PASS create_01
+PASS create_02
+PASS create_03
+PASS create_04
+PASS create_05
+PASS create_06
+PASS create_07
+PASS create_08
+PASS create_09
+PASS create_10
+PASS create_11
+PASS create_12
+PASS create_13
+PASS create_14
+PASS create_15
+PASS create_16
+PASS create_17
+PASS create_18
+PASS create_19
+PASS create_20
+PASS create_21
+PASS delete_01
+PASS delete_02
+PASS delete_03
+PASS delete_04
+PASS delete_05
+PASS delete_06
+PASS delete_07
+PASS delete_08
+PASS delete_09
+PASS delete_10
+PASS delete_11
+PASS general_01
+PASS general_02
+PASS general_03
+PASS general_04
+PASS general_05
+PASS general_06
+PASS general_07
+PASS list_01
+PASS list_02
+PASS list_03
+PASS list_04
+PASS list_05
+PASS list_06
+PASS list_07
+PASS list_08
+PASS listaccounts_01
+PASS listaccounts_02
+PASS listaccounts_03
+PASS listaccounts_04
+PASS listaccounts_05
+PASS listaccounts_06
+PASS login_01
+PASS login_02
+PASS login_03
+PASS login_04
+PASS login_05
+PASS login_06
+PASS login_07
+PASS login_08
+PASS login_09
+PASS login_10
+PASS login_11
+PASS logout_01
+PASS logout_02
+PASS logout_03
+PASS logout_04
+PASS logout_05
+PASS logout_06
+PASS logout_07
+PASS logout_08
+PASS refund_01
+PASS refund_02
+PASS refund_03
+PASS refund_04
+PASS refund_05
+PASS refund_06
+PASS refund_07
+PASS refund_08
+PASS refund_09
+PASS search_01
+PASS search_02
+PASS search_03
+PASS search_04
+PASS search_05
+PASS search_06
+PASS search_07
+PASS search_08
+PASS search_09
+PASS search_10
+PASS search_11
+PASS search_12
+PASS search_13
+PASS search_14
+PASS sell_01
+PASS sell_02
+PASS sell_03
+PASS sell_04
+PASS sell_05
+PASS sell_06
+PASS sell_07
+PASS sell_08
+PASS sell_09
+PASS sell_10
+PASS sell_11
+PASS sell_12
+PASS sell_13
+PASS sell_14
+PASS sell_15
+PASS sell_16
+PASS sell_17
+PASS sell_18
+PASS sell_19
+PASS sell_20
+147/147 FrontEnd A tests passed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/46357897080e/phase6_work/Phase6_Submission
+collecting ... collected 123 items
+
+tests/test_available_games.py::TestAvailableGames::test_C032_new_manager_is_empty PASSED [  0%]
+tests/test_available_games.py::TestAvailableGames::test_C033_set_games_replaces_old_listing PASSED [  1%]
+tests/test_available_games.py::TestAvailableGames::test_C033_set_games_keeps_its_own_copy PASSED [  2%]
+tests/test_available_games.py::TestAvailableGames::test_C034_set_games_empty_list PASSED [  3%]
+tests/test_available_games.py::TestAvailableGames::test_C035_get_games_returns_a_copy PASSED [  4%]
+tests/test_available_games.py::TestAvailableGames::test_C036_find_game_skips_wrong_name_and_wrong_seller PASSED [  4%]
+tests/test_available_games.py::TestAvailableGames::test_C037_find_game_no_match PASSED [  5%]
+tests/test_available_games.py::TestAvailableGames::test_C037_find_game_empty_manager PASSED [  6%]
+tests/test_available_games.py::TestAvailableGames::test_C038_contains_name_found PASSED [  7%]
+tests/test_available_games.py::TestAvailableGames::test_C038_contains_name_missing PASSED [  8%]
+tests/test_available_games.py::test_module_level PASSED                  [  8%]
+tests/test_game.py::TestGame::test_C001_float_price PASSED               [  9%]
+tests/test_game.py::TestGame::test_C002_negative_price PASSED            [ 10%]
+tests/test_game.py::TestGame::test_C003_valid_price PASSED               [ 11%]
+tests/test_game.py::TestGame::test_C003_zero_price PASSED                [ 12%]
+tests/test_game.py::TestGame::test_C004_get_name PASSED                  [ 13%]
+tests/test_game.py::TestGame::test_C005_get_seller_username PASSED       [ 13%]
+tests/test_game.py::TestGame::test_C006_get_price_cents PASSED           [ 14%]
+tests/test_game.py::TestGameInitPaths::test_P1_first_condition_true_float_price PASSED [ 15%]
+tests/test_game.py::TestGameInitPaths::test_P2_type_check_false_then_negative_check_true PASSED [ 16%]
+tests/test_game.py::TestGameInitPaths::test_P3_both_checks_false PASSED  [ 17%]
+tests/test_game_collection.py::TestGameCollection::test_C043_new_collection_is_empty PASSED [ 17%]
+tests/test_game_collection.py::TestGameCollection::test_C044_set_collection_replaces_old_data PASSED [ 18%]
+tests/test_game_collection.py::TestGameCollection::test_C045_set_collection_empty_records_clears_data PASSED [ 19%]
+tests/test_game_collection.py::TestGameCollection::test_C045_set_collection_repeated_pair_stored_once PASSED [ 20%]
+tests/test_game_collection.py::TestGameCollection::test_C046_owns_game PASSED [ 21%]
+tests/test_game_collection.py::TestGameCollection::test_C047_add_game_new_owner PASSED [ 21%]
+tests/test_game_collection.py::TestGameCollection::test_C047_add_game_existing_owner PASSED [ 22%]
+tests/test_game_collection.py::TestGameCollection::test_C048_add_game_duplicate_ownership PASSED [ 23%]
+tests/test_game_collection.py::TestGameCollection::test_C049_get_games_returns_sorted_names PASSED [ 24%]
+tests/test_game_collection.py::TestGameCollection::test_C049_get_games_missing_owner PASSED [ 25%]
+tests/test_game_collection.py::TestGameCollection::test_C050_remove_owner_removes_all_their_games PASSED [ 26%]
+tests/test_game_collection.py::TestGameCollection::test_C051_remove_owner_missing PASSED [ 26%]
+tests/test_game_collection.py::TestGameCollection::test_C052_get_records_sorted_pairs PASSED [ 27%]
+tests/test_game_collection.py::TestGameCollection::test_C052_get_records_empty_collection PASSED [ 28%]
+tests/test_integration.py::test_five_day_expected_state[1] PASSED        [ 29%]
+tests/test_integration.py::test_five_day_expected_state[2] PASSED        [ 30%]
+tests/test_integration.py::test_five_day_expected_state[3] PASSED        [ 30%]
+tests/test_integration.py::test_five_day_expected_state[4] PASSED        [ 31%]
+tests/test_integration.py::test_five_day_expected_state[5] PASSED        [ 32%]
+tests/test_integration.py::test_day_merge_and_immutable_start[1] PASSED  [ 33%]
+tests/test_integration.py::test_day_merge_and_immutable_start[2] PASSED  [ 34%]
+tests/test_integration.py::test_day_merge_and_immutable_start[3] PASSED  [ 34%]
+tests/test_integration.py::test_day_merge_and_immutable_start[4] PASSED  [ 35%]
+tests/test_integration.py::test_day_merge_and_immutable_start[5] PASSED  [ 36%]
+tests/test_integration.py::test_week_rejected_duplicate_writes_only_logout PASSED [ 37%]
+tests/test_integration.py::test_all_output_formats PASSED                [ 38%]
+tests/test_integration.py::test_merged_continues_after_logout_and_adds_credit PASSED [ 39%]
+tests/test_integration.py::test_refund_preserves_ownership_without_crash PASSED [ 39%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[99 bad\n] PASSED [ 40%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[06_Buyer1          BS 000010.00\n00 Buyer1          BS 000000.00\n] PASSED [ 41%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[06 Buyer1          BS 00001x.00\n00 Buyer1          BS 000000.00\n] PASSED [ 42%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[06 Missing         BS 000010.00\n00 Buyer1          BS 000000.00\n] PASSED [ 43%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[06 Buyer1          BS 000010.00\n] PASSED [ 43%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[00\n] PASSED [ 44%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[bad6] PASSED [ 45%]
+tests/test_integration.py::test_invalid_batch_never_publishes_state[bad7] PASSED [ 46%]
+tests/test_integration.py::test_backend_refuses_existing_output PASSED   [ 47%]
+tests/test_integration.py::test_daily_refuses_existing_output PASSED     [ 47%]
+tests/test_integration.py::test_daily_rejects_empty_sessions PASSED      [ 48%]
+tests/test_integration.py::test_week_missing_day_stops_before_execution PASSED [ 49%]
+tests/test_integration.py::test_frontend_incomplete_session_stops_daily PASSED [ 50%]
+tests/test_integration.py::test_frontend_bad_state_stops_daily PASSED    [ 51%]
+tests/test_integration.py::test_cross_session_duplicate_stops_without_outputs PASSED [ 52%]
+tests/test_integration.py::test_loaders_reject_missing_and_extra_end[users.txt-28-readUA] PASSED [ 52%]
+tests/test_integration.py::test_loaders_reject_missing_and_extra_end[games.txt-49-readAG] PASSED [ 53%]
+tests/test_integration.py::test_loaders_reject_missing_and_extra_end[collection.txt-42-readGC] PASSED [ 54%]
+tests/test_integration.py::test_credit_after_buy_adds_delta PASSED       [ 55%]
+tests/test_integration.py::test_credit_after_refund_in_same_session PASSED [ 56%]
+tests/test_integration.py::test_cumulative_credit_limit_per_session PASSED [ 56%]
+tests/test_integration.py::test_conflicting_distinct_purchases_raise PASSED [ 57%]
+tests/test_integration.py::test_frontend_extreme_money_is_rejected PASSED [ 58%]
+tests/test_integration.py::test_frontend_output_failure_nonzero PASSED   [ 59%]
+tests/test_user.py::TestUser::test_C007_valid_user PASSED                [ 60%]
+tests/test_user.py::TestUser::test_C007_type_AA PASSED                   [ 60%]
+tests/test_user.py::TestUser::test_C007_type_FS PASSED                   [ 61%]
+tests/test_user.py::TestUser::test_C007_type_BS PASSED                   [ 62%]
+tests/test_user.py::TestUser::test_C007_type_SS PASSED                   [ 63%]
+tests/test_user.py::TestUser::test_C007_default_credit_is_zero PASSED    [ 64%]
+tests/test_user.py::TestUser::test_C008_username_none PASSED             [ 65%]
+tests/test_user.py::TestUser::test_C008_username_empty PASSED            [ 65%]
+tests/test_user.py::TestUser::test_C008_username_spaces PASSED           [ 66%]
+tests/test_user.py::TestUser::test_C008_username_16_letters PASSED       [ 67%]
+tests/test_user.py::TestUser::test_C009_bad_type PASSED                  [ 68%]
+tests/test_user.py::TestUser::test_C010_credit_minus_one PASSED          [ 69%]
+tests/test_user.py::TestUser::test_C010_credit_decimal PASSED            [ 69%]
+tests/test_user.py::TestUser::test_C011_username_of_15_letters PASSED    [ 70%]
+tests/test_user.py::TestUser::test_C012_get_username PASSED              [ 71%]
+tests/test_user.py::TestUser::test_C013_get_type PASSED                  [ 72%]
+tests/test_user.py::TestUser::test_C014_get_credit_cents PASSED          [ 73%]
+tests/test_user.py::TestUser::test_C015_set_credit_to_zero PASSED        [ 73%]
+tests/test_user.py::TestUser::test_C015_set_credit_to_15000 PASSED       [ 74%]
+tests/test_user.py::TestUser::test_C016_set_credit_minus_one PASSED      [ 75%]
+tests/test_user.py::TestUser::test_C016_set_credit_decimal PASSED        [ 76%]
+tests/test_user.py::TestUser::test_C016_set_credit_true PASSED           [ 77%]
+tests/test_user.py::TestUser::test_C017_is_admin_AA PASSED               [ 78%]
+tests/test_user.py::TestUser::test_C017_is_admin_FS PASSED               [ 78%]
+tests/test_user.py::TestUser::test_C017_is_admin_BS PASSED               [ 79%]
+tests/test_user.py::TestUser::test_C017_is_admin_SS PASSED               [ 80%]
+tests/test_user.py::TestUser::test_C018_can_buy_AA PASSED                [ 81%]
+tests/test_user.py::TestUser::test_C018_can_buy_FS PASSED                [ 82%]
+tests/test_user.py::TestUser::test_C018_can_buy_BS PASSED                [ 82%]
+tests/test_user.py::TestUser::test_C018_can_buy_SS PASSED                [ 83%]
+tests/test_user.py::TestUser::test_C019_can_sell_AA PASSED               [ 84%]
+tests/test_user.py::TestUser::test_C019_can_sell_FS PASSED               [ 85%]
+tests/test_user.py::TestUser::test_C019_can_sell_BS PASSED               [ 86%]
+tests/test_user.py::TestUser::test_C019_can_sell_SS PASSED               [ 86%]
+tests/test_user_accounts.py::TestUserAccounts::test_C020_new_manager_is_empty PASSED [ 87%]
+tests/test_user_accounts.py::TestUserAccounts::test_C021_set_users_replaces_old_accounts PASSED [ 88%]
+tests/test_user_accounts.py::TestUserAccounts::test_C022_set_users_duplicate_keeps_old_collection PASSED [ 89%]
+tests/test_user_accounts.py::TestUserAccounts::test_C023_set_users_empty_list_clears_accounts PASSED [ 90%]
+tests/test_user_accounts.py::TestUserAccounts::test_C024_get_users_returns_sorted_by_username PASSED [ 91%]
+tests/test_user_accounts.py::TestUserAccounts::test_C024_get_users_empty_manager PASSED [ 91%]
+tests/test_user_accounts.py::TestUserAccounts::test_C025_find_user_returns_stored_object PASSED [ 92%]
+tests/test_user_accounts.py::TestUserAccounts::test_C025_find_user_missing_returns_none PASSED [ 93%]
+tests/test_user_accounts.py::TestUserAccounts::test_C026_contains_username PASSED [ 94%]
+tests/test_user_accounts.py::TestUserAccounts::test_C027_add_user_new_returns_true PASSED [ 95%]
+tests/test_user_accounts.py::TestUserAccounts::test_C027_add_user_duplicate_returns_false_and_keeps_original PASSED [ 95%]
+tests/test_user_accounts.py::TestUserAccounts::test_C028_remove_user_existing PASSED [ 96%]
+tests/test_user_accounts.py::TestUserAccounts::test_C028_remove_user_missing_leaves_others PASSED [ 97%]
+tests/test_user_accounts.py::TestUserAccounts::test_C029_update_credit_sets_total_not_adds PASSED [ 98%]
+tests/test_user_accounts.py::TestUserAccounts::test_C030_update_credit_missing_user PASSED [ 99%]
+tests/test_user_accounts.py::TestUserAccounts::test_C031_update_credit_negative_propagates_error PASSED [100%]
+
+- generated xml file: /workspace/scratch/46357897080e/phase6_work/Phase6_Submission/evidence/pytest_results.xml -
+============================= 123 passed in 1.10s ==============================

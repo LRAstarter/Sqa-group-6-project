@@ -1,0 +1,10 @@
+Enter command:
+Enter username:
+Login successful. Welcome Seller1 (SS).
+Enter command:
+Enter game name:
+Enter price:
+Game Gamma listed for sale at 0.00.
+Enter command:
+Logout successful.
+Enter command:

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "D01_accounts_format",
+    "observed": "ValueError: ERROR: Line 1: missing '_' separators at positions 16 and 19"
+  },
+  {
+    "id": "D02_game_format",
+    "observed": "ValueError: invalid literal for int() with base 10: '015.00'"
+  },
+  {
+    "id": "D03_collection_format",
+    "observed": "ValueError: ERROR: Line 1: missing '_' separator at position 27"
+  },
+  {
+    "id": "D04_transaction_format",
+    "observed": "FatalError: ERROR: Line 1: missing '_' after the code"
+  },
+  {
+    "id": "D05_merged_stops_at_logout",
+    "observed": "NewUser exists: False"
+  },
+  {
+    "id": "D06_reversed_ownership",
+    "observed": "[('Buyer1', 'Alpha')]"
+  },
+  {
+    "id": "D07_refund_crash",
+    "observed": "AttributeError: 'GameCollection' object has no attribute 'remove_game'"
+  },
+  {
+    "id": "D08_lost_credit",
+    "observed": "Two sessions adding 1000 and 2000 to starting 10000: 2000 (expected 13000)"
+  },
+  {
+    "id": "D09_missing_writer",
+    "observed": "write_outputs exists: False"
+  }
+]
